@@ -1,0 +1,8 @@
+import pandas as pd
+
+data = pd.read_csv("students.csv")
+print(data)
+
+print("Number of rows:", len(data))
+print("Average marks:", data["marks"].mean())
+print("Highest marks:",data["marks"].max())
