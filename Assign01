@@ -1,0 +1,34 @@
+class BankAccount:
+
+    def __init__(self, balance):
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance = self.balance + amount
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance = self.balance - amount
+        else:
+            print("Insufficient balance")
+
+    def display_balance(self):
+        print("Current Balance:", self.balance)
+
+
+# Taking input from user
+balance = float(input("Enter starting balance: "))
+deposit_amount = float(input("Enter deposit amount: "))
+withdraw_amount = float(input("Enter withdraw amount: "))
+
+# Create account
+account = BankAccount(balance)
+
+# Deposit
+account.deposit(deposit_amount)
+
+# Withdraw
+account.withdraw(withdraw_amount)
+
+# Display balance
+account.display_balance()
