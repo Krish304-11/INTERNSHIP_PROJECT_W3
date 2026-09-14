@@ -1,0 +1,58 @@
+class Library:
+
+    def __init__(self):
+        self.books = []
+
+    def add_book(self, book):
+        self.books.append(book)
+        print(book, "added to library")
+
+    def remove_book(self, book):
+        if book in self.books:
+            self.books.remove(book)
+            print(book, "removed from library")
+        else:
+            print("Book not found")
+
+    def issue_book(self, book):
+        if book in self.books:
+            self.books.remove(book)
+            print(book, "issued")
+        else:
+            print("Book not available")
+
+    def return_book(self, book):
+        self.books.append(book)
+        print(book, "returned")
+
+    def display_books(self):
+        print("Available Books:", self.books)
+
+
+# Create library object
+library = Library()
+
+# Add books
+library.add_book("Python")
+library.add_book("Mathematics")
+
+# Display books
+library.display_books()
+
+# Issue a book
+library.issue_book("Python")
+
+# Display books
+library.display_books()
+
+# Return the book
+library.return_book("Python")
+
+# Display books
+library.display_books()
+
+# Remove a book
+library.remove_book("Mathematics")
+
+# Display books
+library.display_books()
