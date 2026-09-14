@@ -1,0 +1,20 @@
+#created JSON file.
+import json
+data = {
+    "name": "varun",
+    "age": 20,
+    "course": "B.tech",
+}
+
+file = open("student.json", "w")
+json.dump(data, file)
+file.close()
+
+print("JSON file created")
+
+#read JSON file.
+file = open("student.json", "r")
+data = json.load(file)
+file.close()
+
+print(data)
