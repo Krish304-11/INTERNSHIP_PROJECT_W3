@@ -1,29 +1,186 @@
-class Calculator:
+import json
+import os
 
-    def add(self, a, b):
-        return a + b
 
-    def subtract(self, a, b):
-        return a - b
+FILE_NAME = "students.json"
 
-    def multiply(self, a, b):
-        return a * b
+SUBJECTS = [
+    "Mathematics",
+    "Python Programming",
+    "Computer Science",
+    "English",
+    "Statistics"
+]
 
-    def divide(self, a, b):
+
+def load_students():
+    if os.path.exists(FILE_NAME):
         try:
-            return a / b
-        except ZeroDivisionError:
-            return "Cannot divide by zero"
+            with open(FILE_NAME, "r") as file:
+                return json.load(file)
+
+        except (json.JSONDecodeError, OSError):
+            print("Could not load student records.")
+
+    return []
 
 
-# Create calculator object
-calc = Calculator()
+def save_students(students):
+    with open(FILE_NAME, "w") as file:
+        json.dump(students, file, indent=4)
 
-# Taking input
-a = float(input("Enter first number: "))
-b = float(input("Enter second number: "))
 
-print("Addition:", calc.add(a, b))
-print("Subtraction:", calc.subtract(a, b))
-print("Multiplication:", calc.multiply(a, b))
-print("Division:", calc.divide(a, b))
+def calculate_grade(percentage):
+
+    if percentage >= 90:
+        return "A+"
+
+    elif percentage >= 80:
+        return "A"
+
+    elif percentage >= 70:
+        return "B"
+
+    elif percentage >= 60:
+        return "C"
+
+    elif percentage >= 50:
+        return "D"
+
+    else:
+        return "F"
+
+
+def add_student(students):
+
+    roll = input("Enter roll number: ")
+
+    # Check whether roll number already exists
+    if any(s["roll"] == roll for s in students):
+        print("Roll number already exists!")
+        return
+
+    name = input("Enter student name: ")
+
+    if not name.strip():
+        print("Name cannot be empty.")
+        return
+
+    marks = {}
+
+    # Enter marks for each subject
+    for subject in SUBJECTS:
+
+        while True:
+            try:
+                score = float(
+                    input(f"Enter marks in {subject}: ")
+                )
+
+                if 0 <= score <= 100:
+                    marks[subject] = score
+                    break
+
+                else:
+                    print("Marks must be between 0 and 100.")
+
+            except ValueError:
+                print("Enter a valid number.")
+
+    student = {
+        "roll": roll,
+        "name": name,
+        "marks": marks
+    }
+
+    students.append(student)
+    save_students(students)
+
+    print("Student record added successfully!")
+
+
+def display_result(student):
+
+    # Calculate total marks
+    total = sum(student["marks"].values())
+
+    # Maximum marks
+    maximum = len(SUBJECTS) * 100
+
+    # Calculate percentage
+    percentage = (total / maximum) * 100
+
+    # Calculate grade
+    grade = calculate_grade(percentage)
+
+    print("\n===== STUDENT RESULT =====")
+
+    print("Name:", student["name"])
+    print("Roll Number:", student["roll"])
+
+    print("\nSubject-wise Marks:")
+
+    for subject, marks in student["marks"].items():
+        print(subject, ":", marks)
+
+    print("Total Marks:", total, "/", maximum)
+    print("Percentage:", round(percentage, 2), "%")
+    print("Grade:", grade)
+
+
+def view_all(students):
+
+    if not students:
+        print("No student records found.")
+        return
+
+    for student in students:
+        display_result(student)
+
+
+def search_student(students):
+
+    roll = input("Enter roll number to search: ")
+
+    for student in students:
+
+        if student["roll"] == roll:
+            display_result(student)
+            return
+
+    print("Student not found!")
+
+
+def main():
+
+    students = load_students()
+
+    while True:
+
+        print("\n===== STUDENT RESULT MANAGEMENT =====")
+        print("1. Add Student")
+        print("2. View All Results")
+        print("3. Search Student")
+        print("4. Exit")
+
+        choice = input("Enter choice: ")
+
+        if choice == "1":
+            add_student(students)
+
+        elif choice == "2":
+            view_all(students)
+
+        elif choice == "3":
+            search_student(students)
+
+        elif choice == "4":
+            print("Exiting system.")
+            break
+
+        else:
+            print("Invalid choice!")
+
+
+if __name__ == "__main__":
+    main()
